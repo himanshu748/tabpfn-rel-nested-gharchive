@@ -1,0 +1,12 @@
+[
+  {
+    "model": "tabpfn-rel-client-latest",
+    "average_precision": 0.7819,
+    "accuracy": 0.8538,
+    "f1": 0.6303,
+    "roc_auc": 0.881,
+    "seconds": 158.2,
+    "test_rows": 2223,
+    "positive_rate": 0.2479
+  }
+]

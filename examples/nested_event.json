@@ -1,0 +1,35 @@
+{
+  "event_id": 42,
+  "event_type": "PushEvent",
+  "created_at": "2024-01-02T05:12:00Z",
+  "repo_id": 101,
+  "payload": {
+    "size": 2,
+    "commits": [
+      {
+        "sha": "aa01",
+        "message": "fix: retry flaky webhook",
+        "author": {
+          "name": "Ada"
+        },
+        "files": [
+          {
+            "path": "src/webhook.py",
+            "additions": 8
+          },
+          {
+            "path": "tests/test_webhook.py",
+            "additions": 21
+          }
+        ]
+      },
+      {
+        "sha": "bb02",
+        "message": "feat: stream labels",
+        "author": {
+          "name": "Grace"
+        }
+      }
+    ]
+  }
+}

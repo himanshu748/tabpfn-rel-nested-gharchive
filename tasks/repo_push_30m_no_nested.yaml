@@ -1,0 +1,29 @@
+# Among repositories active in the backward 30 minutes, predict whether they
+# receive at least one PushEvent in the forward 30 minutes.
+database: ../data/gharchive/database_no_nested.yaml
+entity_table: repos
+entity_col: repo_id
+time_col: timestamp
+target_col: push_next
+task_type: binary_classification
+timedelta: 30 minutes
+num_eval_timestamps: 1
+val_timestamp: '2024-01-02 04:20:00'
+test_timestamp: '2024-01-02 05:00:00'
+query: |
+  SELECT timestamp, repos.repo_id,
+    CAST(EXISTS (
+      SELECT 1 FROM events
+      WHERE events.repo_id = repos.repo_id
+        AND events.event_type = 'PushEvent'
+        AND events.created_at > timestamp
+        AND events.created_at <= timestamp + INTERVAL '{timedelta}'
+    ) AS INTEGER) AS push_next
+  FROM timestamp_df, repos
+  WHERE repos.first_seen_at <= timestamp
+    AND EXISTS (
+      SELECT 1 FROM events
+      WHERE events.repo_id = repos.repo_id
+        AND events.created_at > timestamp - INTERVAL '{timedelta}'
+        AND events.created_at <= timestamp
+    )

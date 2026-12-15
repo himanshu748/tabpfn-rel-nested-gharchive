@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.cache/
+data/raw/
+data/gharchive/tables/
+data/gharchive/database.yaml
+data/gharchive/database_no_nested.yaml
+data/gharchive/manifest.json
+*.pyc
+.DS_Store
+
+video/build/
+video/nestedrel-walkthrough.mp4
