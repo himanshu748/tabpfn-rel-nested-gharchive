@@ -155,7 +155,7 @@ def render_slide(index: int, spec: dict) -> Path:
 
 async def render_audio(index: int, spec: dict) -> Path:
     path = OUT / f"voice-{index}.mp3"
-    communicate = edge_tts.Communicate(spec["narration"], "en-US-AriaNeural", rate="+2%")
+    communicate = edge_tts.Communicate(spec["narration"], "en-US-AriaNeural", rate="+12%")
     await communicate.save(str(path))
     return path
 

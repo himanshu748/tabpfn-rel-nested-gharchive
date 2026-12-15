@@ -11,6 +11,8 @@ TabPFN-Rel already understands linked relational tables. Real event streams ofte
 
 The demonstration uses the public GH Archive stream. A deterministic repository slice keeps the benchmark small enough for a laptop while preserving complete histories for every selected repository.
 
+**Video:** [3-minute NestedRel walkthrough](https://youtu.be/XoPVF-mJxnQ).
+
 ## The prediction task
 
 > Among repositories with any public GitHub event in the previous 30 minutes, which repositories receive at least one `PushEvent` in the next 30 minutes?
