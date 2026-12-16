@@ -9,6 +9,22 @@ TabPFN-Rel already understands linked relational tables. Real event streams ofte
 3. `text_features()` makes long strings visible to feature synthesis through fixed lexical statistics and fixed token-hash buckets — no vocabulary is learned from the future.
 4. `relational_schema()` emits ordinary RPI/`database.yaml` entries, so TabPFN-Rel can follow the new foreign-key paths with Deep Feature Synthesis.
 
+```mermaid
+flowchart LR
+    J[Nested JSON events<br/>GH Archive] --> F[flatten_nested<br/>dicts to parent__child columns]
+    J --> E[explode_list_column<br/>lists to child tables, recursively]
+    F --> EV[events]
+    E --> C1[event_commits]
+    E --> C2[event_*_labels / reviewers]
+    C1 --> T[text_features<br/>fixed lexical stats + hash buckets]
+    EV --> S[relational_schema<br/>RPI database.yaml + foreign keys]
+    C1 --> S
+    C2 --> S
+    T --> S
+    S --> R[TabPFN-Rel<br/>Deep Feature Synthesis at the cutoff]
+    R --> P[Push in next 30 min?]
+```
+
 The demonstration uses the public GH Archive stream. A deterministic repository slice keeps the benchmark small enough for a laptop while preserving complete histories for every selected repository.
 
 **Video:** [3-minute NestedRel walkthrough](https://youtu.be/XoPVF-mJxnQ).
