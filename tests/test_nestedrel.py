@@ -126,3 +126,29 @@ def test_relational_schema_uses_generated_child_keys():
     assert schema["events"]["pkey"] == "event_id"
     assert schema["events_payload_commits"]["pkey"] == "events_payload_commits_row_id"
     assert schema["events_payload_commits"]["fkeys"] == {"event_id": "events"}
+
+
+def test_readme_demo_event_shape():
+    """Pin the one-event demo output that the README describes."""
+    import json
+    from pathlib import Path
+
+    example = Path(__file__).resolve().parents[1] / "examples" / "nested_event.json"
+    tables, fkeys = relationalize_records(
+        [json.loads(example.read_text())],
+        root_name="events",
+        primary_key="event_id",
+        time_col="created_at",
+    )
+    assert {name: len(t) for name, t in tables.items()} == {
+        "events": 1,
+        "events_payload_commits": 2,
+        "events_payload_commits_files": 2,
+    }
+    assert fkeys["events_payload_commits"] == {"event_id": "events"}
+    assert fkeys["events_payload_commits_files"] == {
+        "events_payload_commits_row_id": "events_payload_commits"
+    }
+    files = tables["events_payload_commits_files"]
+    # grandchild rows inherit the parent event time, so DFS cutoffs cannot leak
+    assert set(files["created_at"]) == {"2024-01-02T05:12:00Z"}
