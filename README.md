@@ -1,5 +1,9 @@
 # NestedRel for TabPFN-Rel
 
+[![CI](https://github.com/himanshu748/tabpfn-rel-nested-gharchive/actions/workflows/ci.yml/badge.svg)](https://github.com/himanshu748/tabpfn-rel-nested-gharchive/actions/workflows/ci.yml)
+
+Advent of TabPFN-4, Door 15 (TabPFN-Rel Challenge).
+
 **Teaching TabPFN-Rel to read the dictionaries, lists, and sequences hiding inside real event payloads — then proving it on 884k public GitHub events.**
 
 TabPFN-Rel already understands linked relational tables. Real event streams often arrive one step earlier than that: JSON records whose fields are nested dictionaries and arrays. The usual answer is a brittle, hand-written flattening pass. NestedRel makes that step relational and reusable:
