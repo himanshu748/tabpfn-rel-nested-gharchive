@@ -1,5 +1,7 @@
 # NestedRel for TabPFN-Rel
 
+**[▶ Play the 27-second demo](https://himanshu748.github.io/tabpfn-workshop/nested/)** · [Full walkthrough on YouTube](https://youtu.be/XoPVF-mJxnQ)
+
 [![CI](https://github.com/himanshu748/tabpfn-rel-nested-gharchive/actions/workflows/ci.yml/badge.svg)](https://github.com/himanshu748/tabpfn-rel-nested-gharchive/actions/workflows/ci.yml)
 
 Advent of TabPFN-4, Door 15 (TabPFN-Rel Challenge).
